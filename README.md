@@ -16,7 +16,7 @@ Use it for property price monitoring, market analytics, investment sourcing or r
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
 | [Lamudi Ad API](#lamudi-ad-api) | `/v2/lamudi/ad` | 2 | Get a full Lamudi listing by URL |
-| [Lamudi Search API](#lamudi-search-api) | `/v2/lamudi/search` | 2 | Search Lamudi Philippines and Indonesia listings. Pass a search URL in `query`, or use `location` and filters. Prices, area, rooms, tags, and pagination via browser rendering (2 credits). |
+| [Lamudi Search API](#lamudi-search-api) | `/v2/lamudi/search` | 2 | Search Lamudi Philippines and Indonesia listings. Pass a search URL in `query`, or use `location` and filters. Prices, area, rooms, coordinates, tags, and pagination via browser rendering (2 credits). |
 
 ## Table of contents
 
@@ -257,7 +257,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Lamudi Search API
 
-Search Lamudi Philippines and Indonesia listings. Pass a search URL in `query`, or use `location` and filters. Prices, area, rooms, tags, and pagination via browser rendering (2 credits).
+Search Lamudi Philippines and Indonesia listings. Pass a search URL in `query`, or use `location` and filters. Prices, area, rooms, coordinates, tags, and pagination via browser rendering (2 credits).
 
 `GET | POST https://api.piloterr.com/v2/lamudi/search` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -314,6 +314,8 @@ type LamudiSearch = {
     location?: {
       city?: string;
       region?: string;
+      latitude?: number;
+      longitude?: number;
       neighborhood?: string;
     };
     bathrooms?: number;
@@ -383,6 +385,8 @@ Example response from the API reference, abridged — real values depend on the 
       "location": {
         "city": "Makati",
         "region": "Metro Manila",
+        "latitude": 14.558908,
+        "longitude": 121.007878,
         "neighborhood": "Malugay Street"
       },
       "bathrooms": 1,
@@ -408,6 +412,8 @@ Example response from the API reference, abridged — real values depend on the 
       "location": {
         "city": "Makati",
         "region": "Metro Manila",
+        "latitude": 14.558908,
+        "longitude": 121.007878,
         "neighborhood": "Malugay Street"
       },
       "bathrooms": 1,
