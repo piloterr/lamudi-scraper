@@ -8,15 +8,15 @@
 
 The **Piloterr Lamudi Scraper API** lets you extract public data from Lamudi as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Lamudi Ad API** — Get a full Lamudi listing by URL: price, area, amenities, coordinates, images, and agent (browser rendering, 2 credits).
+- **Lamudi Ad API** — Get a full Lamudi listing by URL: price, area, amenities, coordinates, images, and agent (browser rendering, 200 credits).
 - **Lamudi Search API** — Search Lamudi Philippines and Indonesia listings.
 
 Use it for property price monitoring, market analytics, investment sourcing or rental yield models.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Lamudi Ad API](#lamudi-ad-api) | `/v2/lamudi/ad` | 2 | Get a full Lamudi listing by URL |
-| [Lamudi Search API](#lamudi-search-api) | `/v2/lamudi/search` | 2 | Search Lamudi Philippines and Indonesia listings. Pass a search URL in `query`, or use `location` and filters. Prices, area, rooms, coordinates, tags, and pagination via browser rendering (2 credits). |
+| [Lamudi Ad API](#lamudi-ad-api) | `/v2/lamudi/ad` | 200 | Get a full Lamudi listing by URL |
+| [Lamudi Search API](#lamudi-search-api) | `/v2/lamudi/search` | 200 | Search Lamudi Philippines and Indonesia listings. Pass a search URL in `query`, or use `location` and filters. Prices, area, rooms, coordinates, tags, and pagination via browser rendering (200 credits). |
 
 ## Table of contents
 
@@ -47,9 +47,9 @@ pip install requests        # Python
 
 ## Lamudi Ad API
 
-Get a full Lamudi listing by URL: price, area, amenities, coordinates, images, and agent (browser rendering, 2 credits).
+Get a full Lamudi listing by URL: price, area, amenities, coordinates, images, and agent (browser rendering, 200 credits).
 
-`GET | POST https://api.piloterr.com/v2/lamudi/ad` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/lamudi/ad` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -257,9 +257,9 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Lamudi Search API
 
-Search Lamudi Philippines and Indonesia listings. Pass a search URL in `query`, or use `location` and filters. Prices, area, rooms, coordinates, tags, and pagination via browser rendering (2 credits).
+Search Lamudi Philippines and Indonesia listings. Pass a search URL in `query`, or use `location` and filters. Prices, area, rooms, coordinates, tags, and pagination via browser rendering (200 credits).
 
-`GET | POST https://api.piloterr.com/v2/lamudi/search` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/lamudi/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -513,7 +513,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/lamudi/ad` **2**, `/v2/lamudi/search` **2**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/lamudi/ad` **200**, `/v2/lamudi/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Lamudi API return?
 
