@@ -1,21 +1,21 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Lamudi Scraper API by Piloterr – scrape Lamudi data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=lamudi-scraper"><img src="images/banner.png" alt="Lamudi Scraper API by Piloterr – scrape Lamudi data as JSON" width="100%"></a>
 </p>
 
 # Lamudi Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=lamudi-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Lamudi Scraper API** lets you extract public data from Lamudi as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Lamudi Ad API** — Lamudi listing API: full Philippines or Indonesia property listing by URL, with price, area, amenities, coordinates, images and agent.
+- **Lamudi Ad API** — Read a Lamudi property listing in the Philippines or Indonesia by URL: price, area, rooms, location, photos and publisher.
 - **Lamudi Search API** — Search Lamudi Philippines and Indonesia by search URL or location and filters: price, floor area, rooms, city, coordinates, tags and pagination.
 
 Use it for property price monitoring, market analytics, investment sourcing or rental yield models.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Lamudi Ad API](#lamudi-ad-api) | `/v2/lamudi/ad` | 200 | Lamudi listing API |
+| [Lamudi Ad API](#lamudi-ad-api) | `/v2/lamudi/ad` | 200 | Read a Lamudi property listing in the Philippines or Indonesia by URL |
 | [Lamudi Search API](#lamudi-search-api) | `/v2/lamudi/search` | 200 | Search Lamudi Philippines and Indonesia by search URL or location and filters |
 
 ## Table of contents
@@ -33,7 +33,7 @@ Use it for property price monitoring, market analytics, investment sourcing or r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=lamudi-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Lamudi Ad API
 
-Lamudi listing API: full Philippines or Indonesia property listing by URL, with price, area, amenities, coordinates, images and agent.
+Read a Lamudi property listing in the Philippines or Indonesia by URL: price, area, rooms, location, photos and publisher.
 
 `GET | POST https://api.piloterr.com/v2/lamudi/ad` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Lamudi listing API: full Philippines or Indonesia property listing by URL, with 
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Full Lamudi listing URL. Accepts `lamudi.com.ph` (`/property/`) and `lamudi.co.id` (`/properti/`). |
+| `query` | string | ✅ | URL of a Lamudi listing on lamudi.com.ph or lamudi.co.id. |
 
 ### Python example
 
@@ -229,29 +229,29 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `area` | object |  |
+| `id` | string | Listing id. |
+| `url` | string | Listing URL. |
+| `area` | object | floor_m2 and lot_m2 in square metres. |
 | `area.lot_m2` | integer |  |
 | `area.floor_m2` | integer |  |
-| `tags` | string[] |  |
-| `price` | object |  |
+| `tags` | string[] | Listing labels such as Featured. |
+| `price` | object | amount, currency, price_per_m2 and monthly_estimate. |
 | `price.amount` | integer |  |
 | `price.currency` | string |  |
 | `price.price_per_m2` | integer |  |
 | `price.monthly_estimate` | null |  |
-| `title` | string |  |
-| `images` | string[] |  |
-| `status` | string |  |
-| `country` | string |  |
-| `features` | object |  |
+| `title` | string | Listing title. |
+| `images` | string[] | Photo URLs. |
+| `status` | string | active for a listing that was read. |
+| `country` | string | ph or id. |
+| `features` | object | bedrooms, bathrooms, parking, furnishing, floor_level and year_built. |
 | `features.parking` | null |  |
 | `features.bedrooms` | integer |  |
 | `features.bathrooms` | null |  |
 | `features.furnishing` | null |  |
 | `features.year_built` | null |  |
 | `features.floor_level` | null |  |
-| `location` | object |  |
+| `location` | object | full_address, neighborhood, city, region, latitude and longitude. |
 | `location.city` | string |  |
 | `location.region` | string |  |
 
@@ -265,18 +265,18 @@ Search Lamudi Philippines and Indonesia by search URL or location and filters: p
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | — | Full Lamudi search URL. Used first when set. Location and path filters are ignored. |
-| `location` | string | — | City or district. Used when `query` is empty. Builds a Philippines URL (`lamudi.com.ph`). For Indonesia, pass a search URL in `query`. |
-| `operation` | string | — | Transaction type. Used when `query` is empty. |
-| `property_type` | string | — | Property type. Used when `query` is empty. Maps to Lamudi slugs (`condominium` → `/condo/`, `land` → `/lot/`). |
-| `min_price` | number | — | Minimum asking price in PHP or IDR. |
-| `max_price` | number | — | Maximum asking price in PHP or IDR. |
-| `min_bedrooms` | number | — | Minimum bedroom count. |
-| `max_bedrooms` | number | — | Maximum bedroom count. |
-| `min_bathrooms` | number | — | Minimum bathroom count. |
-| `min_area` | number | — | Minimum area in m². |
-| `max_area` | number | — | Maximum area in m². |
-| `sort` | string | — | Sort order. |
+| `query` | string | — | Full Lamudi search URL (lamudi.com.ph or lamudi.co.id), used first when set. location, operation and property_type are then ignored; the other filters still apply. Send query or location. Add ?page=2 to the URL to pagina… |
+| `location` | string | — | City or district as District or City, Region. Used when query is empty and builds a Philippines search (lamudi.com.ph). |
+| `operation` | string | — | Transaction type, sale (default) or rent. Used when query is empty. |
+| `property_type` | string | — | Property type: condominium, house, apartment, land, commercial or warehouse. Used when query is empty. |
+| `min_price` | number | — | Minimum asking price, in PHP for the Philippines or IDR for Indonesia. |
+| `max_price` | number | — | Maximum asking price, in PHP for the Philippines or IDR for Indonesia. |
+| `min_bedrooms` | number | — | Minimum number of bedrooms, as a whole number. |
+| `max_bedrooms` | number | — | Bedroom value used only when min_bedrooms is empty; it is sent as the same bedroom filter and is ignored when min_bedrooms is set. |
+| `min_bathrooms` | number | — | Minimum number of bathrooms, as a whole number. |
+| `min_area` | number | — | Minimum area in square metres. |
+| `max_area` | number | — | Maximum area in square metres. |
+| `sort` | string | — | Sort order: relevance (default), price_asc, price_desc or date. Any other value keeps relevance. |
 
 ### Python example
 
@@ -445,7 +445,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Listings of this page: id, url, title, price, currency, rooms, areas, location with coordinates, tags, thumbnail, operation and property_type. |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].tags` | string[] |  |
@@ -462,14 +462,14 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].floor_area_m2` | integer |  |
 | `results[].property_type` | string |  |
 | `results[].publisher_name` | null |  |
-| `pagination` | object |  |
+| `pagination` | object | current and next page numbers, other_pages, total_pages and has_next_page. |
 | `pagination.next` | integer |  |
 | `pagination.current` | integer |  |
 | `pagination.other_pages` | integer[] |  |
 | `pagination.total_pages` | integer |  |
 | `pagination.has_next_page` | boolean |  |
-| `total_results` | integer |  |
-| `results_per_page` | integer |  |
+| `total_results` | integer | Number of listings Lamudi reports for the whole search. |
+| `results_per_page` | integer | Number of listings Lamudi shows on one results page. |
 
 ## Code examples in other languages
 
@@ -498,7 +498,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Lamudi plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Lamudi plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=lamudi-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -514,7 +514,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/lamudi/ad` **200**, `/v2/lamudi/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/lamudi/ad` **200**, `/v2/lamudi/search` **200**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=lamudi-scraper) for plans.
 
 ### What data does the Lamudi API return?
 
@@ -553,20 +553,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=lamudi-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=lamudi-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=lamudi-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=lamudi-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Lamudi is a trademark of its respective owner. This repository is not affiliated with or endorsed by Lamudi. Examples are released under the MIT license.</sub>
